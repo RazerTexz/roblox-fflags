@@ -35,8 +35,6 @@ static void* thread_func(void* arg) {
             fprintf(file, "%s %s\n", entry->name, *(bool*) entry->value ? "true" : "false");
         } else if (entry->type == INT) {
             fprintf(file, "%s %d\n", entry->name, *(int*) entry->value);
-        } else {
-            fprintf(file, "%s\n", entry->name);
         }
     }
 
