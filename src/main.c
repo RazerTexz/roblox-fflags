@@ -22,8 +22,6 @@ static void* thread_func(void* arg) {
         if (name == nullptr) continue;
 
         unsigned long long val = *(unsigned long long*)((unsigned char*) cur + 0x08);
-        if (val == nullptr) continue;
-
         fprintf(file, "[%s] 0x08 = 0x%llx (%llu)\n", name, val, val);
     }
 
