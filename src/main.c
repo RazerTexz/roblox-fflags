@@ -21,8 +21,11 @@ static void* thread_func(void* arg) {
         const char* name = *(const char**) cur;
         if (name == nullptr) continue;
 
-        unsigned long long val = *(unsigned long long*)((unsigned char*) cur + 0x08);
-        fprintf(file, "[%s] 0x08 = 0x%llx (%llu)\n", name, val, val);
+        unsigned long long val_1 = *(unsigned long long*)((unsigned char*) cur + 0x10);
+        unsigned long long val_2 = *(unsigned long long*)((unsigned char*) cur + 0x18);
+        unsigned long long val_3 = *(unsigned long long*)((unsigned char*) cur + 0x20);
+        unsigned long long val_4 = *(unsigned long long*)((unsigned char*) cur + 0x28);
+        fprintf(file, "[%s] +10=%016llx +18=%016llx +20=%016llx +28=%016llx\n", name, val_1, val_2, val_3, val_4);
     }
 
     fclose(file);
