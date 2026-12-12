@@ -5,8 +5,7 @@
 
 enum Type : unsigned int {
     BOOL = 0,
-    INT = 2,
-    STRING = 3
+    INT = 2
 };
 
 struct Entry {
@@ -32,7 +31,13 @@ static void* thread_func(void* arg) {
         struct Entry* entry = *cur_addr;
         if (entry == nullptr) continue;
 
-        fprintf(file, "%s\n", entry->name);
+        if (entry->type == BOOL) {
+            fprintf(file, "%s %s\n", entry->name, *(bool*) entry->value ? "true" : "false");
+        } else if (entry->type == INT) {
+            fprintf(file, "%s %d\n", entry->name, *(int*) entry->value);
+        } else {
+            fprintf(file, "%s\n", entry->name);
+        }
     }
 
     fclose(file);
